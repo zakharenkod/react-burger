@@ -1,0 +1,14 @@
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 120px;
+}
+
+.nav {
+  width: 320px;
+}
+
+.main {
+  flex-grow: 1;
+  min-width: 0;
+}

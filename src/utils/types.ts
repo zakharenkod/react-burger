@@ -19,11 +19,18 @@ export type TIngredientWithCustomId = TIngredient & {
 
 export type TIngredientType = 'bun' | 'main' | 'sauce';
 
-export type TApiResponse = {
-  success: boolean;
+export type TApiResponseSuccess = {
+  success: true;
 };
 
-export type TApiResponseWithData<Data> = TApiResponse & {
+export type TApiResponseError = {
+  success: false;
+  message: string;
+};
+
+export type TApiResponse = TApiResponseSuccess | TApiResponseError;
+
+export type TApiResponseWithData<Data> = TApiResponseSuccess & {
   data: Data;
 };
 
@@ -31,7 +38,7 @@ export type TOrderRequest = {
   ingredients: string[];
 };
 
-export type TOrderResponse = TApiResponse & {
+export type TOrderResponse = TApiResponseSuccess & {
   name: string;
   order: {
     number: number;
@@ -45,4 +52,52 @@ export type TConstructorDragItem = {
 
 export type TConstructorDropResult = {
   movedWithinList: boolean;
+};
+
+export type TLoginRequest = {
+  email: string;
+  password: string;
+};
+
+export type TRegisterRequest = {
+  email: string;
+  password: string;
+  name: string;
+};
+
+export type TUser = {
+  email: string;
+  name: string;
+};
+
+export type TAuthResponse = TApiResponseSuccess & {
+  user: TUser;
+  accessToken: string;
+  refreshToken: string;
+};
+
+export type TRefreshTokenResponse = TApiResponseSuccess & {
+  accessToken: string;
+  refreshToken: string;
+};
+
+export type TLogoutResponse = TApiResponseSuccess & {
+  message: string;
+};
+
+export type TUserResponse = TApiResponseSuccess & {
+  user: TUser;
+};
+
+export type TForgotPasswordRequest = {
+  email: string;
+};
+
+export type TResetPasswordRequest = {
+  password: string;
+  token: string;
+};
+
+export type TResetPasswordResponse = TApiResponseSuccess & {
+  message: string;
 };

@@ -4,12 +4,14 @@ import { constructorIngredientsSlice } from '@services/constructor-ingredients/s
 import { ingredientInfoModalSlice } from '@services/ingredient-info/slice.ts';
 import { ingredientsSlice } from '@services/ingredients/slice.ts';
 import { orderSlice } from '@services/order/slice.ts';
+import { userSlice } from '@services/user/slice.ts';
 
 const rootReducer = combineSlices(
   ingredientsSlice,
   ingredientInfoModalSlice,
   orderSlice,
-  constructorIngredientsSlice
+  constructorIngredientsSlice,
+  userSlice
 );
 
 export const store = configureStore({

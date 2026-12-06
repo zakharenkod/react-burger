@@ -1,5 +1,6 @@
 import { Tab } from '@krgaa/react-developer-burger-ui-components';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { BurgerIngredientsSection } from '@components/burger-ingredients-section/burger-ingredients-section.tsx';
 import { IngredientDetails } from '@components/ingredient-details/ingredient-details.tsx';
@@ -8,6 +9,7 @@ import { useAppDispatch, useAppSelector } from '@hooks/useStore.ts';
 import {
   clearIngredientInfo,
   getSelectedIngredient,
+  setIngredientInfo,
 } from '@services/ingredient-info/slice.ts';
 import { getIngredients } from '@services/ingredients/slice.ts';
 
@@ -99,6 +101,21 @@ export const BurgerIngredients = (): React.JSX.Element => {
     });
   };
 
+  const { id } = useParams();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const hasIngredients = ingredients.length > 0;
+    const currentIngredient = ingredients.find((ingredient) => ingredient._id === id);
+
+    if (id && hasIngredients && !currentIngredient) {
+      void navigate('/404', { replace: true });
+    } else if (id && currentIngredient) {
+      dispatch(setIngredientInfo(currentIngredient));
+    } else if (!id) {
+      dispatch(clearIngredientInfo());
+    }
+  }, [id, ingredients, dispatch]);
+
   return (
     <section className={styles.burger_ingredients}>
       <nav>
@@ -144,11 +161,8 @@ export const BurgerIngredients = (): React.JSX.Element => {
         })}
       </ul>
 
-      {ingredientInfo && (
-        <Modal
-          title="Детали ингредиента"
-          onClose={() => dispatch(clearIngredientInfo())}
-        >
+      {ingredientInfo && ingredientInfo._id === id && (
+        <Modal title="Детали ингредиента" onClose={() => void navigate('/')}>
           <IngredientDetails data={ingredientInfo} />
         </Modal>
       )}

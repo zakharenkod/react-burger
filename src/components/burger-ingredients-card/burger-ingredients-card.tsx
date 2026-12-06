@@ -1,8 +1,6 @@
 import { Counter, CurrencyIcon } from '@krgaa/react-developer-burger-ui-components';
 import { useDrag } from 'react-dnd';
-
-import { useAppDispatch } from '@hooks/useStore.ts';
-import { setIngredientInfo } from '@services/ingredient-info/slice.ts';
+import { Link } from 'react-router-dom';
 
 import type { TIngredient } from '@utils/types.ts';
 import type * as React from 'react';
@@ -18,8 +16,7 @@ export const BurgerIngredientsCard = ({
   data,
   count,
 }: TBurgerIngredientsCardProps): React.JSX.Element => {
-  const dispatch = useAppDispatch();
-  const { image, name, price, type } = data;
+  const { image, name, price, type, _id: id } = data;
 
   const [{ isDrag }, dragRef] = useDrag({
     type,
@@ -30,12 +27,12 @@ export const BurgerIngredientsCard = ({
   });
 
   return (
-    <a
+    <Link
+      to={`/ingredients/${id}`}
       ref={(node) => {
         dragRef(node);
       }}
       className={`${styles.card} ${isDrag && styles.card_drugged}`}
-      onClick={() => dispatch(setIngredientInfo(data))}
     >
       {count !== 0 && (
         <span className={styles.counter}>
@@ -54,6 +51,6 @@ export const BurgerIngredientsCard = ({
       </div>
 
       <div className={`${styles.title} mt-1 text text_type_main-default`}>{name}</div>
-    </a>
+    </Link>
   );
 };

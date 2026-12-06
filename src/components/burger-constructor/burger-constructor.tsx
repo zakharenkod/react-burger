@@ -4,6 +4,7 @@ import {
   CurrencyIcon,
 } from '@krgaa/react-developer-burger-ui-components';
 import { useDrop } from 'react-dnd';
+import { useNavigate } from 'react-router-dom';
 
 import { BurgerConstructorCard } from '@components/burger-constructor-card/burger-constructor-card.tsx';
 import { BurgerConstructorDropTarget } from '@components/burger-constructor-drop-target/burger-constructor-drop-target.tsx';
@@ -22,6 +23,7 @@ import {
 } from '@services/constructor-ingredients/slice.ts';
 import { createOrder } from '@services/order/actions.ts';
 import { getOrder, getOrderLoading } from '@services/order/slice.ts';
+import { getUser } from '@services/user/slice.ts';
 import { CONSTRUCTOR_INGREDIENT } from '@utils/constants.ts';
 
 import type { TConstructorDragItem, TConstructorDropResult } from '@utils/types.ts';
@@ -29,8 +31,15 @@ import type * as React from 'react';
 
 import styles from './burger-constructor.module.css';
 
+type TBunType = 'top' | 'bottom';
+
+const getBunNameByType = (type: TBunType, name: string): string =>
+  type === 'top' ? `${name} (верх)` : `${name} (низ)`;
+
 export const BurgerConstructor = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const user = useAppSelector(getUser);
   const isOrderLoading = useAppSelector(getOrderLoading);
   const order = useAppSelector(getOrder);
   const bun = useAppSelector(getConstructorBun);
@@ -51,6 +60,12 @@ export const BurgerConstructor = (): React.JSX.Element => {
 
   const handleOrderComplete = (): void => {
     if (!bun) return;
+
+    if (!user) {
+      void navigate('/login');
+
+      return;
+    }
 
     openModal();
 
@@ -87,7 +102,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
             ) : (
               <ConstructorElement
                 price={bun.price}
-                text={bun.name}
+                text={getBunNameByType('top', bun.name)}
                 thumbnail={bun.image}
                 extraClass={styles.element}
                 type="top"
@@ -151,7 +166,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
             ) : (
               <ConstructorElement
                 price={bun.price}
-                text={bun.name}
+                text={getBunNameByType('bottom', bun.name)}
                 thumbnail={bun.image}
                 extraClass={styles.element}
                 type="bottom"

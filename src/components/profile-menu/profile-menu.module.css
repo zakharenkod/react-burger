@@ -1,0 +1,29 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.link:hover {
+  color: var(--text-primary-color);
+}
+
+.link_active,
+.link_active:hover {
+  color: var(--text-primary-color);
+  cursor: default;
+}
+
+.text {
+  opacity: 0.5;
+}
