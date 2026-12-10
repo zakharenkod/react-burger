@@ -4,13 +4,12 @@ import {
   Input,
   PasswordInput,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
 import { FormError } from '@components/form-error/form-error.tsx';
 import { FormWrapper } from '@components/form-wrapper/form-wrapper.tsx';
 import { useFormWithValidation } from '@hooks/useFormWithValidation.ts';
-import { useAppDispatch } from '@hooks/useStore.ts';
+import { useAppDispatch, useAppSelector } from '@hooks/useStore.ts';
 import { register } from '@services/user/actions.ts';
 import { getUserError, getUserLoading } from '@services/user/slice.ts';
 import { validators } from '@utils/validators.ts';
@@ -28,8 +27,8 @@ const initialValues: TRegisterRequest = {
 
 export const RegisterPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
-  const isLoading = useSelector(getUserLoading);
-  const error = useSelector(getUserError);
+  const isLoading = useAppSelector(getUserLoading);
+  const error = useAppSelector(getUserError);
 
   const { values, handleChange, errors, isValid } = useFormWithValidation(initialValues);
 
